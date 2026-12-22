@@ -42,35 +42,31 @@ Based on the reporting method, location information is used to route complaints 
 
 > Replace the image paths below with screenshots captured from the actual running application.
 
-Create a folder named `screenshots` in the project root and add your screenshots.
+Create a folder named `Snapshots` in the project root and add your screenshots.
 
 ### 1. Home Page
 
-![IRIS ZONE Home Page](screenshots/home.png)
+![IRIS ZONE Home Page](Snapshots/home.png)
 
 ### 2. Complaint Submission
 
-![Complaint Submission](screenshots/complaint-submission.png)
+![Complaint Submission](Snapshots/complaint_page.png)
 
-### 3. AI-Based Image Verification
+### 3. Admin Dashboard
 
-![AI Verification](screenshots/ai-verification.png)
+![Admin Dashboard](Snapshots/admin_dashboard.png)
 
-### 4. Admin Dashboard
+### 4. Ward Councillor Dashboard
 
-![Admin Dashboard](screenshots/admin-dashboard.png)
+![Councillor Dashboard](Snapshots/councillor_dashboard.png)
 
-### 5. Ward Councillor Dashboard
+### 5. Complaint Tracking
 
-![Councillor Dashboard](screenshots/councillor-dashboard.png)
+![Complaint Tracking](Snapshots/complaint_tracking_page.png)
 
-### 6. Complaint Tracking
+### 6. Complaint Resolution
 
-![Complaint Tracking](screenshots/complaint-tracking.png)
-
-### 7. Complaint Resolution
-
-![Complaint Resolution](screenshots/complaint-resolution.png)
+![Complaint Resolution](Snapshots/ai_based_complaint_verification.png)
 
 ---
 
