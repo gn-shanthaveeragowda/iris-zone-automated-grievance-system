@@ -46,27 +46,27 @@ Create a folder named `Snapshots` in the project root and add your screenshots.
 
 ### 1. Home Page
 
-![IRIS ZONE Home Page](uploads/Snapshots/home.png)
+![IRIS ZONE Home Page](iris_zone/uploads/Snapshots/home.png)
 
 ### 2. Complaint Submission
 
-![Complaint Submission](uploads/Snapshots/complaint_page.png)
+![Complaint Submission](iris_zone/uploads/Snapshots/complaint_page.png)
 
 ### 3. Admin Dashboard
 
-![Admin Dashboard](uploads/Snapshots/admin_dashboard.png)
+![Admin Dashboard](iris_zone/uploads/Snapshots/admin_dashboard.png)
 
 ### 4. Ward Councillor Dashboard
 
-![Councillor Dashboard](uploads/Snapshots/councillor_dashboard.png)
+![Councillor Dashboard](iris_zone/uploads/Snapshots/councillor_dashboard.png)
 
 ### 5. Complaint Tracking
 
-![Complaint Tracking](uploads/Snapshots/complaint_tracking_page.png)
+![Complaint Tracking](iris_zone/uploads/Snapshots/complaint_tracking_page.png)
 
 ### 6. Complaint Resolution
 
-![Complaint Resolution](uploads/Snapshots/ai_based_complaint_verification.png)
+![Complaint Resolution](iris_zone/uploads/Snapshots/ai_based_complaint_verification.png)
 
 ---
 
