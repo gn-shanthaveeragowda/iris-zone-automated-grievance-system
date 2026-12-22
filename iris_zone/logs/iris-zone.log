@@ -1,0 +1,26 @@
+2026-12-23T00:07:39.562+05:30  INFO 5952 --- [iris-zone] [main] com.iriszone.IrisZoneApplication         : Starting IrisZoneApplication using Java 21.0.11 with PID 5952 (C:\Users\G  N shanthaveera\OneDrive\Desktop\IRIS_ZONE_DEKSTOP AFTER COPYING FROM DOWNLOADS\IRIS_ZONE\iris_zone\target\classes started by G  N shanthaveera in C:\Users\G  N shanthaveera\OneDrive\Desktop\IRIS_ZONE_DEKSTOP AFTER COPYING FROM DOWNLOADS\IRIS_ZONE\iris_zone)
+2026-12-23T00:07:39.572+05:30  INFO 5952 --- [iris-zone] [main] com.iriszone.IrisZoneApplication         : No active profile set, falling back to 1 default profile: "default"
+2026-12-23T00:07:40.129+05:30  INFO 5952 --- [iris-zone] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-23T00:07:40.191+05:30  INFO 5952 --- [iris-zone] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 56 ms. Found 6 JPA repository interfaces.
+2026-12-23T00:07:40.614+05:30  INFO 5952 --- [iris-zone] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-23T00:07:40.625+05:30  INFO 5952 --- [iris-zone] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-23T00:07:40.625+05:30  INFO 5952 --- [iris-zone] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-23T00:07:40.692+05:30  INFO 5952 --- [iris-zone] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-23T00:07:40.693+05:30  INFO 5952 --- [iris-zone] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1067 ms
+2026-12-23T00:07:40.826+05:30  INFO 5952 --- [iris-zone] [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-23T00:07:40.884+05:30  INFO 5952 --- [iris-zone] [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-23T00:07:40.912+05:30  INFO 5952 --- [iris-zone] [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-23T00:07:41.136+05:30  INFO 5952 --- [iris-zone] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-23T00:07:41.158+05:30  INFO 5952 --- [iris-zone] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-23T00:07:41.273+05:30  INFO 5952 --- [iris-zone] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@642c72cf
+2026-12-23T00:07:41.275+05:30  INFO 5952 --- [iris-zone] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-23T00:07:42.075+05:30  INFO 5952 --- [iris-zone] [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-23T00:07:42.177+05:30  INFO 5952 --- [iris-zone] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-23T00:07:42.426+05:30  INFO 5952 --- [iris-zone] [main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-23T00:07:43.027+05:30  INFO 5952 --- [iris-zone] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name users
+2026-12-23T00:07:43.083+05:30  INFO 5952 --- [iris-zone] [main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page template: index
+2026-12-23T00:07:43.338+05:30  INFO 5952 --- [iris-zone] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-12-23T00:07:43.343+05:30  INFO 5952 --- [iris-zone] [main] com.iriszone.IrisZoneApplication         : Started IrisZoneApplication in 4.063 seconds (process running for 4.303)
+2026-12-23T00:07:51.605+05:30  INFO 5952 --- [iris-zone] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-23T00:07:51.605+05:30  INFO 5952 --- [iris-zone] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-23T00:07:51.605+05:30  INFO 5952 --- [iris-zone] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms

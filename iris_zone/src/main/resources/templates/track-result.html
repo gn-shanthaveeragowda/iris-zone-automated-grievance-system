@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" th:lang="${@i18n.language()}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Tracking result')}"></head>
+<body>
+<nav th:replace="~{fragments :: publicNav}"></nav>
+<main class="view"><div class="page">
+  <h1 class="fade" th:text="#{trackResult.title}">Complaint status</h1>
+
+  <div class="box fade" th:if="${#lists.isEmpty(complaints)}">
+    <h3 th:text="#{trackResult.none}">No complaint found</h3>
+    <p class="muted" th:text="#{trackResult.noneText}">We could not find a matching complaint. Check the ID or phone number and try again.</p>
+    <a class="btn btn-lg btn-teal" th:href="@{/track}" th:text="#{trackResult.newSearch}">New search</a>
+  </div>
+
+  <!-- Several complaints (phone search) -->
+  <div class="box fade" th:if="${#lists.size(complaints) > 1}">
+    <h3 style="margin-bottom:16px" th:text="#{trackResult.forNumber}">Complaints for this number</h3>
+    <div class="admin-table-wrap"><table class="admin-table">
+      <thead><tr><th th:text="#{common.id}">ID</th><th th:text="#{cn.issue}">Issue</th><th th:text="#{common.submitted}">Submitted</th><th th:text="#{trackResult.assignment}">Assignment</th><th th:text="#{common.status}">Status</th><th></th></tr></thead>
+      <tbody>
+        <tr th:each="c : ${complaints}">
+          <td style="font-family:monospace; color:var(--tealh);" th:text="${c.complaintId}"></td>
+          <td th:text="${c.aiCategory != null ? @i18n.category(c.aiCategory) : '—'}"></td>
+          <td class="muted" th:text="${#temporals.format(c.createdAt,'dd MMM yyyy, hh:mm a')}"></td>
+          <td><span class="badge" th:text="${c.councillor != null ? @i18n.msg('common.assigned','Assigned') : @i18n.msg('common.notAssigned','Not assigned')}"></span></td>
+          <td><span class="badge" th:classappend="'badge-' + ${c.status}" th:text="${@i18n.status(c.status)}"></span></td>
+          <td class="action-links"><a class="btn btn-sm btn-outline" th:href="@{/track/result(complaintId=${c.complaintId})}" th:text="#{common.open}">Open</a></td>
+        </tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- Single complaint -->
+  <th:block th:if="${#lists.size(complaints) == 1}" th:with="c=${complaints[0]}">
+    <div class="box fade" style="animation-delay: 0.2s">
+      <div class="res-head">
+        <div><div class="muted" style="font-size:13px; text-transform: uppercase; letter-spacing: 0.05em;" th:text="#{cn.complaintId}">Complaint ID</div><h3 style="font-size:24px;margin-top:4px" th:text="${c.complaintId}"></h3></div>
+        <span class="badge" th:classappend="'badge-' + ${c.status}" th:text="${@i18n.status(c.status)}"></span>
+      </div>
+      <div class="res-body">
+        <div>
+          <img class="evidence" th:src="@{${c.imagePath}}" alt="Citizen evidence" th:alt="#{trackResult.citizenEvidence}">
+          <div th:if="${c.resolutionImagePath != null}" style="margin-top:16px">
+            <h4 class="t" th:text="#{cn.detail.proof}">Resolution proof</h4>
+            <img class="evidence" th:src="@{${c.resolutionImagePath}}" alt="Resolution proof" th:alt="#{cn.detail.proof}">
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size:22px; margin-bottom: 16px; color: var(--tealh);" th:text="${c.aiCategory != null ? @i18n.category(c.aiCategory) : @i18n.msg('common.awaitingReview','Awaiting review')}"></h3>
+          <th:block th:if="${c.originalDescription != null and !#strings.isEmpty(c.originalDescription)}">
+            <h4 class="t" th:text="#{success.publicOriginal}">Public’s original complaint</h4>
+            <div class="letter" th:text="${c.originalDescription}"></div>
+          </th:block>
+          <th:block th:if="${c.aiGeneratedComplaint != null}">
+            <h4 class="t" th:text="#{success.aiComplaint}">AI-generated complaint</h4>
+            <div class="letter" th:text="${c.aiGeneratedComplaint}"></div>
+          </th:block>
+          <th:block th:if="${c.resolutionRemarks != null}">
+            <h4 class="t" th:text="#{trackResult.resolutionRemarks}">Resolution remarks</h4>
+            <div class="letter" th:text="${c.resolutionRemarks}"></div>
+          </th:block>
+          <dl class="meta">
+            <dt th:text="#{common.severity}">Severity</dt><dd style="font-weight: 600;" th:text="${@i18n.severity(c.severity)}"></dd>
+            <th:block th:if="${c.latitude != null and c.longitude != null}">
+              <dt th:text="#{cn.detail.gps}">GPS Coordinates</dt>
+              <dd><a target="_blank" rel="noopener" th:href="${'https://www.openstreetmap.org/?mlat=' + c.latitude + '&mlon=' + c.longitude + '#map=18/' + c.latitude + '/' + c.longitude}" style="color:var(--teal);" th:text="${c.latitude + ', ' + c.longitude}"></a></dd>
+            </th:block>
+            <dt th:text="#{common.ward}">Ward</dt><dd th:text="${c.ward != null ? c.ward.wardNumber + ' - ' + c.ward.wardName : @i18n.msg('common.notAssigned','Not assigned')}"></dd>
+            <dt th:text="#{trackResult.assignment}">Assignment</dt><dd th:text="${c.councillor != null ? @i18n.msg('common.assigned','Assigned') : @i18n.msg('common.notAssigned','Not assigned')}"></dd>
+            <dt th:text="#{common.councillor}">Councillor</dt><dd th:text="${c.councillor != null ? c.councillor.name : @i18n.msg('common.notAssignedYet','Not assigned yet')}"></dd>
+            <dt th:text="#{common.submitted}">Submitted</dt><dd th:text="${#temporals.format(c.createdAt,'dd MMM yyyy, hh:mm a')}"></dd>
+            <dt th:if="${c.resolvedAt != null}" th:text="#{admin.dash.resolved}">Resolved</dt><dd th:if="${c.resolvedAt != null}" th:text="${#temporals.format(c.resolvedAt,'dd MMM yyyy, hh:mm a')}"></dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="box fade" style="animation-delay: 0.4s">
+      <h3 th:text="#{trackResult.timeline}">Timeline</h3>
+      <div class="timeline">
+        <div class="tl" th:each="t, i : ${timeline}" th:style="'animation-delay:' + ${0.3 + i.index * 0.1} + 's'">
+          <strong th:text="${@i18n.status(t.newStatus)}"></strong>
+          <div class="muted" th:text="${@i18n.remark(t.remarks)}"></div>
+          <small style="display: block; margin-top: 6px;" th:text="${#temporals.format(t.changedAt,'dd MMM yyyy, hh:mm a')}"></small>
+        </div>
+      </div>
+    </div>
+    <div class="row-btns" style="margin-top:8px"><a class="btn btn-lg btn-ghost" th:href="@{/feedback(complaintId=${c.complaintId})}" th:text="#{trackResult.leaveFeedback}">Leave feedback on this complaint</a></div>
+  </th:block>
+  <div class="row-btns" style="margin-top:24px"><a class="btn btn-sm btn-outline" th:href="@{/track}" th:text="#{trackResult.newSearch}">New search</a></div>
+</div></main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

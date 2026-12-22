@@ -1,0 +1,1 @@
+package com.iriszone.repository; import com.iriszone.entity.Ward; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface WardRepository extends JpaRepository<Ward,Long>{Optional<Ward> findByWardNumber(String n); boolean existsByWardNumberIgnoreCase(String n);}

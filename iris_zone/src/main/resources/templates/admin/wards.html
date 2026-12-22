@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" th:lang="${@i18n.language()}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Wards')}"></head>
+<body>
+<nav th:replace="~{fragments :: adminNav('wards')}"></nav>
+<main class="view"><div class="page-admin">
+  <div class="admin-header fade">
+    <div><a th:href="@{/admin/dashboard}" class="muted" style="font-size:14px;"><i class="ph ph-arrow-left"></i> <th:block th:text="#{common.backToDashboard}">Back to Dashboard</th:block></a><h1 style="margin-top:4px;" th:text="#{nav.wards}">Wards</h1></div>
+    <div class="row-btns">
+      <a class="btn btn-lg btn-outline" th:href="@{/admin/wards/import}"><i class="ph ph-upload-simple"></i> <th:block th:text="#{admin.importCsv}">Import CSV</th:block></a>
+      <a class="btn btn-lg btn-teal" th:href="@{/admin/wards/add}"><i class="ph ph-plus"></i> <th:block th:text="#{admin.ward.add2}">Add Ward</th:block></a>
+    </div>
+  </div>
+  <div class="box fade" style="padding:32px;">
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th th:text="#{admin.ward.numberCol}">Number</th><th th:text="#{admin.ward.nameCol}">Ward Name</th><th th:text="#{common.latitude}">Latitude</th><th th:text="#{common.longitude}">Longitude</th></tr></thead>
+        <tbody>
+          <tr th:each="w : ${wards}">
+            <td style="font-weight:600;" th:text="${w.wardNumber}"></td>
+            <td th:text="${w.wardName}"></td>
+            <td class="muted" th:text="${w.latitude}"></td>
+            <td class="muted" th:text="${w.longitude}"></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(wards)}"><td colspan="4" class="empty" th:text="#{admin.ward.none}">No wards yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div></main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

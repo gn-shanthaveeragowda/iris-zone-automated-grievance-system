@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" th:lang="${@i18n.language()}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Councillor Profile')}"></head>
+<body>
+<nav th:replace="~{fragments :: councillorNav('profile')}"></nav>
+<main class="view"><div class="page narrow">
+  <div class="box fade" style="padding:48px; text-align:center;">
+    <div style="width:80px; height:80px; border-radius:50%; background:rgba(89,222,210,0.15); border:2px solid var(--teal); display:grid; place-items:center; margin:0 auto 20px; font-size:36px; color:var(--teal);"><i class="ph ph-user"></i></div>
+    <h1 style="font-size:32px; margin-bottom:8px;" th:text="${councillor.name}">Councillor</h1>
+    <p class="muted" style="margin-bottom:8px;" th:text="${councillor.email}"></p>
+    <p class="muted" style="margin-bottom:16px;" th:if="${councillor.phone != null}" th:text="${councillor.phone}"></p>
+    <div style="display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:999px; background:rgba(89,222,210,0.1); border:1px solid rgba(89,222,210,0.3); color:var(--teal); margin-bottom:32px;">
+      <i class="ph ph-buildings"></i> <th:block th:text="#{cn.profile.assigned}">Assigned Ward:</th:block> <span style="color:#fff;" th:text="${councillor.ward != null ? councillor.ward.wardName + ' (' + councillor.ward.wardNumber + ')' : @i18n.msg('common.unassigned','Unassigned')}"></span>
+    </div>
+    <div class="row-btns" style="justify-content:center;"><a class="btn btn-lg btn-teal" th:href="@{/councillor/dashboard}"><i class="ph ph-squares-four"></i> <th:block th:text="#{nav.dashboard}">Dashboard</th:block></a></div>
+  </div>
+</div></main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" th:lang="${@i18n.language()}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Complaint submitted')}"></head>
+<body>
+<nav th:replace="~{fragments :: publicNav}"></nav>
+<main class="view"><div class="page narrow">
+  <div class="box fade">
+    <div class="check">✓</div>
+    <h1 class="center" style="margin-top:0" th:text="#{success.title}">Complaint submitted</h1>
+    <p class="muted center" th:text="#{success.saveId}">Save this ID to track every update.</p>
+    <div class="idbox" th:text="${complaint.complaintId}">IRIS-00000000-000000</div>
+    <p class="center" th:if="${complaint.councillor != null}" th:text="#{success.assignedTo(${complaint.councillor.name})}">Assigned to Councillor</p>
+    <p class="center" th:if="${complaint.councillor == null and complaint.ward != null}" th:text="#{success.routedTo(${complaint.ward.wardName})}">Routed to ward</p>
+    <p class="center muted" th:unless="${complaint.aiVerified}" th:text="#{success.aiUnavailable}">AI verification was not available, so this complaint is queued for councillor review.</p>
+
+    <div class="fade-section" style="animation-delay: 0.2s" th:if="${complaint.originalDescription != null and !#strings.isEmpty(complaint.originalDescription)}">
+      <h4 class="t" th:text="#{success.publicOriginal}">Public’s original complaint</h4>
+      <div class="letter" th:text="${complaint.originalDescription}"></div>
+    </div>
+    <div class="fade-section" style="animation-delay: 0.3s" th:if="${complaint.aiGeneratedComplaint != null}">
+      <h4 class="t" th:text="#{success.aiComplaint}">AI-generated complaint</h4>
+      <div class="letter" th:text="${complaint.aiGeneratedComplaint}"></div>
+    </div>
+
+    <div class="row-btns" style="justify-content:center;margin-top:36px">
+      <a class="btn btn-lg btn-teal" th:href="@{/track/result(complaintId=${complaint.complaintId})}"><th:block th:text="#{success.track}">Track complaint</th:block> <i class="ph ph-arrow-right"></i></a>
+      <a class="btn btn-lg btn-ghost" th:href="@{/}" th:text="#{common.home}">Home</a>
+    </div>
+  </div>
+</div></main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

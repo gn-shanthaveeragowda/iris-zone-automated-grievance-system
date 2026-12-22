@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" th:lang="${@i18n.language()}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('About Us')}"></head>
+<body>
+<div th:replace="~{fragments :: bg}"></div>
+<nav th:replace="~{fragments :: publicNav}"></nav>
+<main class="view"><div class="page">
+  <span class="eyebrow fade" th:text="#{about.title}">About IRIS ZONE</span>
+  <h1 class="fade" style="animation-delay:.1s" th:text="#{about.subtitle}">Smart Civic Infrastructure for Modern Cities</h1>
+  <p class="lead fade" style="animation-delay:.2s" th:text="#{about.intro}">IRIS ZONE bridges the gap between citizens and local governance using AI image verification, precise GPS ward mapping, and transparent resolution tracking.</p>
+
+  <!-- Core Pillars -->
+  <div class="grid2 fade" style="animation-delay:.3s; margin-top:40px;">
+    <div class="box" style="margin-top:0;">
+      <div class="ic" style="width:48px; height:48px; font-size:24px; margin-bottom:16px;"><i class="ph ph-sparkle"></i></div>
+      <h3 th:text="#{about.p1.title}">AI-Powered Verification</h3>
+      <p class="muted" style="margin-top:8px;" th:text="#{about.p1.text}">Every submitted photo is analyzed instantly to identify issue categories, assess severity, and construct structured technical reports automatically.</p>
+    </div>
+    <div class="box" style="margin-top:0;">
+      <div class="ic" style="width:48px; height:48px; font-size:24px; margin-bottom:16px;"><i class="ph ph-map-pin-line"></i></div>
+      <h3 th:text="#{about.p2.title}">GPS Ward Routing</h3>
+      <p class="muted" style="margin-top:8px;" th:text="#{about.p2.text}">Location coordinates automatically dispatch complaints directly to the assigned ward councillor, eliminating administrative delays and misrouting.</p>
+    </div>
+    <div class="box" style="margin-top:0;">
+      <div class="ic" style="width:48px; height:48px; font-size:24px; margin-bottom:16px;"><i class="ph ph-shield-check"></i></div>
+      <h3 th:text="#{about.p3.title}">Proof of Resolution</h3>
+      <p class="muted" style="margin-top:8px;" th:text="#{about.p3.text}">Complaints cannot be marked as resolved without mandatory visual evidence proof uploaded by local officials, maintaining public trust.</p>
+    </div>
+    <div class="box" style="margin-top:0;">
+      <div class="ic" style="width:48px; height:48px; font-size:24px; margin-bottom:16px;"><i class="ph ph-chart-bar"></i></div>
+      <h3 th:text="#{about.p4.title}">Public Transparency</h3>
+      <p class="muted" style="margin-top:8px;" th:text="#{about.p4.text}">Citizens can track every stage of their complaint in real time using a unique identifier or mobile phone number.</p>
+    </div>
+  </div>
+
+  <!-- Workflow Section -->
+  <div class="box fade" style="animation-delay:.4s; margin-top:40px;">
+    <h2 style="font-size:28px; margin-bottom:12px;" th:text="#{about.how}">How It Works</h2>
+    <p class="muted" style="margin-bottom:24px;" th:text="#{about.howSub}">Our streamlined process ensures every civic issue is handled with speed and accountability.</p>
+    
+    <div class="timeline">
+      <div class="tl">
+        <strong th:text="#{about.s1.title}">1. Citizen Submits Report</strong>
+        <p class="muted" style="margin-top:4px;" th:text="#{about.s1.text}">Citizens capture image evidence via camera or upload existing media along with their location.</p>
+      </div>
+      <div class="tl">
+        <strong th:text="#{about.s2.title}">2. Automated Processing</strong>
+        <p class="muted" style="margin-top:4px;" th:text="#{about.s2.text}">AI analyzes the image content and assigns a ticket to the corresponding ward administrator.</p>
+      </div>
+      <div class="tl">
+        <strong th:text="#{about.s3.title}">3. Councillor Action</strong>
+        <p class="muted" style="margin-top:4px;" th:text="#{about.s3.text}">The assigned ward representative updates the status to "In Progress" while dispatching maintenance crews.</p>
+      </div>
+      <div class="tl">
+        <strong th:text="#{about.s4.title}">4. Verification & Closure</strong>
+        <p class="muted" style="margin-top:4px;" th:text="#{about.s4.text}">After completing repairs, mandatory photo proof is uploaded to complete the audit trail.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="row-btns fade" style="justify-content:center; margin-top:48px; animation-delay:.5s;">
+    <a class="btn btn-lg btn-teal" th:href="@{/complaint}"><th:block th:text="#{about.cta}">Report an Issue Now</th:block> <i class="ph ph-arrow-right"></i></a>
+    <a class="btn btn-lg btn-ghost" th:href="@{/}"><i class="ph ph-house"></i> <th:block th:text="#{common.returnHome}">Return Home</th:block></a>
+  </div>
+</div></main>
+<footer th:replace="~{fragments :: footer}"></footer>
+<script th:replace="~{fragments :: mesh}"></script>
+</body>
+</html>

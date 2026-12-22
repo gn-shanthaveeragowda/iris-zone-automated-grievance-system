@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" th:lang="${@i18n.language()}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Councillor Form')}"></head>
+<body>
+<nav th:replace="~{fragments :: adminNav('councillors')}"></nav>
+<main class="view"><div class="page narrow">
+  <div class="fade">
+    <a th:href="@{/admin/councillors}" class="muted" style="font-size:14px;"><i class="ph ph-arrow-left"></i> <th:block th:text="#{common.cancelGoBack}">Cancel and go back</th:block></a>
+    <h1 style="margin-top:4px;" th:text="${editId != null} ? #{admin.councillor.edit} : #{admin.councillor.addNew}">Add new councillor</h1>
+  </div>
+  <form class="box fade" th:action="${editId != null} ? @{/admin/councillors/edit/{id}(id=${editId})} : @{/admin/councillors/add}" th:object="${request}" method="post">
+    <div class="grid2">
+      <div class="full"><label class="l" for="name" th:text="#{admin.fullName}">Full Name *</label><input class="in" id="name" th:field="*{name}" placeholder="Jane Doe" th:placeholder="#{admin.namePh}" required><span class="err" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span></div>
+      <div><label class="l" for="email" th:text="#{admin.emailReq}">Email address *</label><input class="in" id="email" type="email" th:field="*{email}" placeholder="jane.doe@iriszone.gov" required autocomplete="off"><span class="err" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span></div>
+      <div><label class="l" for="phone" th:text="#{complaint.phone}">Indian mobile number *</label><input class="in" id="phone" th:field="*{phone}" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="9876543210" required><span class="err" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span></div>
+      <div>
+        <label class="l" for="password" th:text="${editId != null} ? #{admin.councillor.newPassword} : #{admin.councillor.passwordReq}">Password *</label>
+        <input class="in" id="password" type="password" minlength="8" name="password" th:required="${editId == null}" autocomplete="new-password">
+        <span class="err" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+      </div>
+      <div>
+        <label class="l" for="wardId" th:text="#{admin.assignWard}">Assign Ward *</label>
+        <select class="in" id="wardId" th:field="*{wardId}" required>
+          <option value="" th:text="#{admin.selectWardEllipsis}">Select a ward...</option>
+          <option th:each="w : ${wards}" th:value="${w.id}" th:text="${w.wardNumber + ' - ' + w.wardName}"></option>
+        </select>
+        <span class="err" th:if="${#fields.hasErrors('wardId')}" th:errors="*{wardId}"></span>
+      </div>
+      <div class="full" style="margin-top:8px;">
+        <label style="display:inline-flex; gap:10px; cursor:pointer;">
+          <input type="checkbox" th:field="*{active}"> <th:block th:text="#{admin.enableAccess}">Enable account access</th:block>
+        </label>
+      </div>
+    </div>
+    <div class="row-btns" style="justify-content:flex-end; margin-top:24px;">
+      <a class="btn btn-lg btn-ghost" th:href="@{/admin/councillors}" th:text="#{common.cancel}">Cancel</a>
+      <button class="btn btn-lg btn-teal" type="submit"><th:block th:text="#{admin.saveCouncillor}">Save councillor</th:block> <i class="ph ph-check"></i></button>
+    </div>
+  </form>
+</div></main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

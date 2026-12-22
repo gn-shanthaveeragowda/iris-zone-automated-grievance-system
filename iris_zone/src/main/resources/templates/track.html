@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" th:lang="${@i18n.language()}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Track')}"></head>
+<body>
+<nav th:replace="~{fragments :: publicNav}"></nav>
+<main class="view"><div class="page narrow">
+  <div class="box fade">
+    <span class="eyebrow" th:text="#{track.eyebrow}">Live accountability</span>
+    <h1 th:text="#{track.title}">Track a complaint</h1>
+    <div class="alert alert-danger" th:if="${error}" th:text="${error}" role="alert"></div>
+    <form th:action="@{/track/result}" method="get" style="margin-top:24px">
+      <div class="fade-section" style="animation-delay: 0.1s">
+        <label class="l" for="complaintId" th:text="#{cn.complaintId}">Complaint ID</label>
+        <input class="in" id="complaintId" name="complaintId" placeholder="IRIS-20260818-A12F8C" autocomplete="off">
+      </div>
+      <div class="or fade-section" style="animation-delay: 0.2s" th:text="#{common.or}">OR</div>
+      <div class="fade-section" style="animation-delay: 0.3s">
+        <label class="l" for="phone" th:text="#{track.phone}">Phone number</label>
+        <input class="in" id="phone" name="phone" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" th:placeholder="#{track.phonePlaceholder}">
+      </div>
+      <button type="submit" class="btn btn-lg btn-teal w100 fade-section" style="margin-top:32px; animation-delay: 0.4s"><th:block th:text="#{track.find}">Find complaint</th:block> <i class="ph ph-magnifying-glass"></i></button>
+    </form>
+  </div>
+</div></main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

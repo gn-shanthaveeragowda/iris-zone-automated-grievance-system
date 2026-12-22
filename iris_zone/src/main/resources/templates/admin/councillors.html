@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" th:lang="${@i18n.language()}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Councillors')}"></head>
+<body>
+<nav th:replace="~{fragments :: adminNav('councillors')}"></nav>
+<main class="view"><div class="page-admin">
+  <div class="admin-header fade">
+    <div><a th:href="@{/admin/dashboard}" class="muted" style="font-size:14px;"><i class="ph ph-arrow-left"></i> <th:block th:text="#{common.backToDashboard}">Back to Dashboard</th:block></a><h1 style="margin-top:4px;" th:text="#{nav.councillors}">Councillors</h1></div>
+    <div class="row-btns">
+      <a class="btn btn-lg btn-outline" th:href="@{/admin/councillors/import}"><i class="ph ph-upload-simple"></i> <th:block th:text="#{admin.importCsv}">Import CSV</th:block></a>
+      <a class="btn btn-lg btn-teal" th:href="@{/admin/councillors/add}"><i class="ph ph-user-plus"></i> <th:block th:text="#{admin.addCouncillor}">Add Councillor</th:block></a>
+    </div>
+  </div>
+  <div class="box fade" style="padding:32px;">
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th th:text="#{common.name}">Name</th><th th:text="#{admin.emailCol}">Email Address</th><th th:text="#{admin.assignedWard}">Assigned Ward</th><th th:text="#{common.status}">Status</th><th th:text="#{common.actions}">Actions</th></tr></thead>
+        <tbody>
+          <tr th:each="c : ${councillors}">
+            <td style="font-weight:500;" th:text="${c.name}"></td>
+            <td class="muted" th:text="${c.email}"></td>
+            <td th:text="${c.ward != null ? @i18n.msg('common.ward','Ward') + ' ' + c.ward.wardNumber + ' - ' + c.ward.wardName : @i18n.msg('common.unassigned','Unassigned')}"></td>
+            <td><span class="badge" th:classappend="${c.active} ? 'badge-RESOLVED' : 'badge-REJECTED'" th:text="${c.active ? @i18n.msg('common.active','Active') : @i18n.msg('common.disabled','Disabled')}"></span></td>
+            <td class="action-links">
+              <a th:href="@{/admin/councillors/edit/{id}(id=${c.id})}"><i class="ph ph-pencil-simple"></i> <th:block th:text="#{common.edit}">Edit</th:block></a>
+              <form class="nav-form" th:action="@{/admin/councillors/{id}/toggle(id=${c.id})}" method="post"><button type="submit" class="btn btn-sm btn-ghost"><i class="ph ph-power"></i> <th:block th:text="#{common.toggle}">Toggle</th:block></button></form>
+            </td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(councillors)}"><td colspan="5" class="empty" th:text="#{admin.noCouncillors}">No councillors yet. Add one or import a CSV.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div></main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

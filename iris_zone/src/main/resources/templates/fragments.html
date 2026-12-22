@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" th:lang="${@i18n.language()}" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title th:text="${@i18n.title(title)} + ' | IRIS ZONE'">IRIS ZONE</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<link rel="stylesheet" th:href="@{/css/app.css}">
+<script th:src="@{/js/lang.js}" defer></script>
+</head>
+<body>
+<!-- Language selector (English / Kannada). Works as plain links without JavaScript; lang.js enhances it. -->
+<div th:fragment="langSwitch" class="lang" data-lang-switch th:attr="data-current=${@i18n.language()}">
+  <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" th:attr="aria-label=#{lang.switchTo}">
+    <i class="ph ph-translate" aria-hidden="true"></i>
+    <span class="lang-current" th:text="${@i18n.language() == 'kn'} ? #{lang.kannada} : #{lang.english}">English</span>
+    <i class="ph ph-caret-down" aria-hidden="true"></i>
+  </button>
+  <ul class="lang-menu" role="menu" hidden>
+    <li role="none"><a role="menuitem" lang="en" href="?lang=en" data-lang="en" th:attr="aria-current=${@i18n.language() == 'en'} ? 'true' : null">English</a></li>
+    <li role="none"><a role="menuitem" lang="kn" href="?lang=kn" data-lang="kn" th:attr="aria-current=${@i18n.language() == 'kn'} ? 'true' : null">ಕನ್ನಡ</a></li>
+  </ul>
+</div>
+
+<!-- Public navigation -->
+<nav th:fragment="publicNav">
+  <div class="in">
+    <a class="brand" th:href="@{/}"><span class="dot"></span>IRIS ZONE</a>
+    <div class="actions">
+      <a class="btn btn-sm btn-teal" th:href="@{/complaint}" th:text="#{nav.fileComplaint}">File Complaint</a>
+      <a class="btn btn-sm btn-ghost" th:href="@{/track}" th:text="#{nav.trackStatus}">Track Status</a>
+      <a class="btn btn-sm btn-ghost" th:href="@{/aboutus}" th:text="#{nav.about}">About</a>
+      <a class="btn btn-sm btn-ghost" th:href="@{/feedback}" th:text="#{nav.feedback}">Feedback</a>
+      <div th:replace="~{fragments :: langSwitch}"></div>
+    </div>
+  </div>
+</nav>
+
+<!-- Admin navigation -->
+<nav th:fragment="adminNav(active)">
+  <div class="in" style="max-width:1400px; margin:0 auto; width:100%;">
+    <a class="brand" th:href="@{/admin/dashboard}"><span class="dot"></span>IRIS ZONE <span style="font-weight:400; color:var(--teal); margin-left:8px; font-size:14px;" th:text="#{nav.adminBadge}">ADMIN</span></a>
+    <div class="actions admin-nav">
+      <a th:href="@{/admin/dashboard}" th:classappend="${active == 'dashboard'} ? 'active'" th:text="#{nav.dashboard}">Dashboard</a>
+      <a th:href="@{/admin/complaints}" th:classappend="${active == 'complaints'} ? 'active'" th:text="#{nav.complaints}">Complaints</a>
+      <a th:href="@{/admin/councillors}" th:classappend="${active == 'councillors'} ? 'active'" th:text="#{nav.councillors}">Councillors</a>
+      <a th:href="@{/admin/wards}" th:classappend="${active == 'wards'} ? 'active'" th:text="#{nav.wards}">Wards</a>
+      <a th:href="@{/admin/feedbacks}" th:classappend="${active == 'feedbacks'} ? 'active'" th:text="#{nav.feedbacks}">Feedbacks</a>
+      <div th:replace="~{fragments :: langSwitch}"></div>
+      <form class="nav-form" th:action="@{/logout}" method="post"><button class="btn btn-sm btn-outline" type="submit"><i class="ph ph-sign-out"></i> <th:block th:text="#{nav.logout}">Logout</th:block></button></form>
+    </div>
+  </div>
+</nav>
+
+<!-- Councillor navigation -->
+<nav th:fragment="councillorNav(active)">
+  <div class="in" style="max-width:1400px; margin:0 auto; width:100%;">
+    <a class="brand" th:href="@{/councillor/dashboard}"><span class="dot"></span>IRIS ZONE <span style="font-weight:400; color:var(--teal); margin-left:8px; font-size:14px;" th:text="#{nav.councillorBadge}">COUNCILLOR</span></a>
+    <div class="actions admin-nav">
+      <a th:href="@{/councillor/dashboard}" th:classappend="${active == 'dashboard'} ? 'active'" th:text="#{nav.dashboard}">Dashboard</a>
+      <a th:href="@{/councillor/complaints}" th:classappend="${active == 'complaints'} ? 'active'" th:text="#{nav.wardComplaints}">Ward Complaints</a>
+      <a th:href="@{/councillor/profile}" th:classappend="${active == 'profile'} ? 'active'" th:text="#{nav.profile}">Profile</a>
+      <div th:replace="~{fragments :: langSwitch}"></div>
+      <form class="nav-form" th:action="@{/logout}" method="post"><button class="btn btn-sm btn-outline" type="submit"><i class="ph ph-sign-out"></i> <th:block th:text="#{nav.logout}">Logout</th:block></button></form>
+    </div>
+  </div>
+</nav>
+
+<div th:fragment="bg" class="bg"><canvas id="mesh"></canvas><div class="veil"></div></div>
+<footer th:fragment="footer"><div class="wrap"><span>© <span th:text="${#temporals.year(#temporals.createNow())}">2026</span> IRIS ZONE</span></div></footer>
+
+<script th:fragment="mesh">
+(function(){const c=document.getElementById('mesh');if(!c)return;const x=c.getContext('2d');let w,h,t=0;
+  const rs=()=>{const r=devicePixelRatio||1;w=c.clientWidth;h=c.clientHeight;c.width=w*r;c.height=h*r;x.setTransform(r,0,0,r,0,0)};
+  addEventListener('resize',rs);rs();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  (function draw(){x.clearRect(0,0,w,h);const L=38;
+    for(let i=0;i<L;i++){const b=h*.35+i*12;x.beginPath();
+      for(let px=0;px<=w;px+=12){const y=b+Math.sin(px*.004+t+i*.18)*38*Math.sin(t*.6+i*.05)+Math.cos(px*.0016-t*.7+i*.1)*26;px?x.lineTo(px,y):x.moveTo(px,y)}
+      x.strokeStyle='rgba(89,222,210,'+(0.06+0.22*Math.sin(i/L*Math.PI))+')';x.lineWidth=1;x.stroke()}
+    t+=.006;requestAnimationFrame(draw)})();})();
+</script>
+</body>
+</html>

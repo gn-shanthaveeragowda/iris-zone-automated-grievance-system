@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" th:lang="${@i18n.language()}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Citizen Feedbacks')}"></head>
+<body>
+<style>
+  .rating-badge { display: inline-flex; align-items: center; gap: 4px; color: var(--teal); font-weight: 600; }
+  .comment-box { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 12px 16px; border-radius: 10px; line-height: 1.5; font-size: 14px; color: rgba(255,255,255,0.9); white-space: pre-wrap; word-break: break-word; }
+  .review-toggle.reviewed { color: #86efac; border-color: rgba(134,239,172,0.35); }
+  .review-toggle.not-reviewed { color: #FFD27A; border-color: rgba(255,210,122,0.35); }
+</style>
+<nav th:replace="~{fragments :: adminNav('feedbacks')}"></nav>
+<main class="view"><div class="page-admin">
+  <div class="admin-header fade">
+    <div>
+      <a th:href="@{/admin/dashboard}" class="muted" style="font-size:14px;"><i class="ph ph-arrow-left"></i> <th:block th:text="#{common.backToDashboard}">Back to Dashboard</th:block></a>
+      <h1 style="margin-top:4px;" th:text="#{admin.fb.title}">Citizen Feedback Inbox</h1>
+    </div>
+  </div>
+  <div class="stat-grid fade">
+    <div class="stat-card"><small><i class="ph ph-chat-centered-text"></i> <th:block th:text="#{admin.fb.total}">Total Feedbacks</th:block></small><div class="fs-2" th:text="${totalFeedbacks}">0</div></div>
+    <div class="stat-card"><small style="color:var(--teal);"><i class="ph ph-star"></i> <th:block th:text="#{admin.fb.avg}">Average Rating</th:block></small><div class="fs-2" th:text="${avgRating}">–</div></div>
+    <div class="stat-card"><small style="color:#FFD27A;"><i class="ph ph-lightbulb"></i> <th:block th:text="#{admin.fb.suggestions}">Suggestions</th:block></small><div class="fs-2" th:text="${suggestionsCount}">0</div></div>
+    <div class="stat-card"><small style="color:#86efac;"><i class="ph ph-check-circle"></i> <th:block th:text="#{admin.fb.reviewed}">Reviewed</th:block></small><div class="fs-2" th:text="${reviewedCount}">0</div></div>
+    <div class="stat-card"><small style="color:#FFD27A;"><i class="ph ph-clock"></i> <th:block th:text="#{admin.fb.notReviewed}">Not Reviewed</th:block></small><div class="fs-2" th:text="${notReviewedCount}">0</div></div>
+
+  </div>
+  <div class="box fade" style="padding:32px;">
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr><th th:text="#{admin.fb.dateTime}">Date &amp; Time</th><th th:text="#{admin.fb.citizen}">Citizen Details</th><th th:text="#{common.category}">Category</th><th th:text="#{admin.fb.related}">Related Complaint</th><th th:text="#{admin.fb.rating}">Rating</th><th th:text="#{admin.fb.reviewStatus}">Review Status</th><th style="width:40%;" th:text="#{admin.fb.comments}">Comments</th></tr>
+        </thead>
+        <tbody>
+          <tr th:each="f : ${feedbacks}" class="fade-section">
+            <td th:text="${f.createdAt != null ? #temporals.format(f.createdAt, 'dd MMM yyyy, hh:mm a') : '-'}" class="muted"></td>
+            <td>
+              <strong th:text="${f.citizenName != null ? f.citizenName : @i18n.msg('common.anonymous','Anonymous')}"></strong>
+              <div class="muted" style="font-size:12px;" th:text="${f.contactInfo != null ? f.contactInfo : @i18n.msg('common.noContact','No contact details')}"></div>
+            </td>
+            <td><span class="badge" th:text="${@i18n.feedbackCategory(f.category)}"></span></td>
+            <td>
+              <a th:if="${f.complaintId != null}" th:href="@{/track/result(complaintId=${f.complaintId})}" th:text="${f.complaintId}" style="color:var(--teal); font-family:monospace;"></a>
+              <span th:unless="${f.complaintId != null}" class="muted">—</span>
+            </td>
+            <td><div class="rating-badge"><i class="ph-fill ph-star"></i><span th:text="${f.rating + ' / 5'}">5 / 5</span></div></td>
+            <td>
+              <form th:action="@{/admin/feedbacks/{id}/toggle-reviewed(id=${f.id})}" method="post">
+                <button type="submit" class="btn btn-sm btn-outline review-toggle"
+                        th:classappend="${f.reviewed} ? ' reviewed' : ' not-reviewed'"
+                        th:text="${f.reviewed ? @i18n.msg('admin.fb.reviewed','Reviewed') : @i18n.msg('admin.fb.notReviewed','Not Reviewed')}">Not Reviewed</button>
+              </form>
+            </td>
+            <td><div class="comment-box" th:text="${f.comments}"></div></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(feedbacks)}"><td colspan="7" class="empty" th:text="#{admin.fb.none}">No feedback received yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div></main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

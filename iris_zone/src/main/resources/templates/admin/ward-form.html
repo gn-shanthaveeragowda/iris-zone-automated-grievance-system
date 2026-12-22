@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" th:lang="${@i18n.language()}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Add Ward')}"></head>
+<body>
+<nav th:replace="~{fragments :: adminNav('wards')}"></nav>
+<main class="view"><div class="page narrow">
+  <div class="fade">
+    <a th:href="@{/admin/wards}" class="muted" style="font-size:14px;"><i class="ph ph-arrow-left"></i> <th:block th:text="#{common.cancelGoBack}">Cancel and go back</th:block></a>
+    <h1 style="margin-top:4px;" th:text="#{admin.ward.add}">Add new ward</h1>
+  </div>
+  <form class="box fade" th:action="@{/admin/wards/add}" th:object="${ward}" method="post">
+    <div class="grid2">
+      <div><label class="l" for="wardNumber" th:text="#{admin.ward.number}">Ward number *</label><input class="in" id="wardNumber" th:field="*{wardNumber}" placeholder="e.g. W-01" required><span class="err" th:if="${#fields.hasErrors('wardNumber')}" th:errors="*{wardNumber}"></span></div>
+      <div><label class="l" for="wardName" th:text="#{admin.ward.name}">Ward name *</label><input class="in" id="wardName" th:field="*{wardName}" placeholder="e.g. Central District" th:placeholder="#{admin.ward.namePh}" required><span class="err" th:if="${#fields.hasErrors('wardName')}" th:errors="*{wardName}"></span></div>
+      <div><label class="l" for="latitude" th:text="#{admin.ward.lat}">Latitude *</label><input class="in" id="latitude" type="number" min="-90" max="90" step="any" th:field="*{latitude}" placeholder="0.000000" required><span class="err" th:if="${#fields.hasErrors('latitude')}" th:errors="*{latitude}"></span></div>
+      <div><label class="l" for="longitude" th:text="#{admin.ward.lng}">Longitude *</label><input class="in" id="longitude" type="number" min="-180" max="180" step="any" th:field="*{longitude}" placeholder="0.000000" required><span class="err" th:if="${#fields.hasErrors('longitude')}" th:errors="*{longitude}"></span></div>
+    </div>
+    <div class="row-btns" style="justify-content:flex-end; margin-top:24px;">
+      <a class="btn btn-lg btn-ghost" th:href="@{/admin/wards}" th:text="#{common.cancel}">Cancel</a>
+      <button class="btn btn-lg btn-teal" type="submit"><th:block th:text="#{admin.ward.save}">Save ward</th:block> <i class="ph ph-check"></i></button>
+    </div>
+  </form>
+</div></main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,1 @@
+package com.iriszone.repository; import com.iriszone.entity.*; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface ComplaintStatusHistoryRepository extends JpaRepository<ComplaintStatusHistory,Long>{List<ComplaintStatusHistory> findByComplaintOrderByChangedAtAsc(Complaint c);}

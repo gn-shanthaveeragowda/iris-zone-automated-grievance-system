@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" th:lang="${@i18n.language()}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Complaint Detail')}"></head>
+<body>
+<nav th:replace="~{fragments :: councillorNav('complaints')}"></nav>
+<main class="view"><div class="page-admin">
+  <div class="fade" style="margin-bottom:24px;"><a th:href="@{/councillor/complaints}" class="muted" style="font-size:14px;"><i class="ph ph-arrow-left"></i> <th:block th:text="#{cn.detail.back}">Back to Ward Complaints</th:block></a></div>
+  <div class="grid-7-5" style="align-items:start;">
+    <div class="box fade" style="margin-top:0; padding:36px;">
+      <div style="display:flex; justify-content:space-between; margin-bottom:24px;">
+        <div><div class="muted" style="font-size:13px; text-transform:uppercase;" th:text="#{cn.detail.identifier}">Complaint identifier</div><h2 style="font-size:26px; color:var(--tealh);" th:text="${complaint.complaintId}">IRIS-00000000-000000</h2></div>
+        <span class="badge" th:classappend="'badge-' + ${complaint.status}" th:text="${@i18n.status(complaint.status)}">PENDING</span>
+      </div>
+      <img th:src="@{${complaint.imagePath}}" alt="Citizen Evidence" th:alt="#{cn.detail.evidence}" style="width:100%; border-radius:14px; margin-bottom:28px;">
+      <h3 style="font-size:22px; margin-bottom:16px;" th:text="${complaint.aiCategory != null ? @i18n.category(complaint.aiCategory) : @i18n.msg('common.awaitingReview','Awaiting review')}">Category</h3>
+      <h4 class="t" th:text="#{cn.detail.aiAssisted}">AI-Assisted Complaint Description</h4>
+      <div class="letter" th:if="${complaint.aiGeneratedComplaint != null}" th:text="${complaint.aiGeneratedComplaint}"></div>
+      <div class="letter" th:unless="${complaint.aiGeneratedComplaint != null}" th:text="#{cn.detail.aiUnavailable}">AI-assisted complaint is currently unavailable.</div>
+      <h4 class="t" th:if="${complaint.resolutionImagePath != null}" th:text="#{cn.detail.proof}">Resolution proof</h4>
+      <img th:if="${complaint.resolutionImagePath != null}" th:src="@{${complaint.resolutionImagePath}}" alt="Resolution proof" th:alt="#{cn.detail.proof}" style="width:100%; border-radius:14px; margin-bottom:16px;">
+      <div class="letter" th:if="${complaint.resolutionRemarks != null}" th:text="${complaint.resolutionRemarks}"></div>
+      <dl class="meta">
+        <dt th:text="#{cn.detail.citizenName}">Citizen Name</dt><dd th:text="${complaint.citizenName}"></dd>
+        <dt th:text="#{cn.detail.mobile}">Mobile Contact</dt><dd th:text="${complaint.citizenPhone}"></dd>
+        <dt th:text="#{common.severity}">Severity</dt><dd th:text="${@i18n.severity(complaint.severity)}"></dd>
+        <th:block th:if="${complaint.latitude != null and complaint.longitude != null}">
+          <dt th:text="#{cn.detail.gps}">GPS Coordinates</dt>
+          <dd><a target="_blank" rel="noopener" th:href="${'https://www.openstreetmap.org/?mlat=' + complaint.latitude + '&mlon=' + complaint.longitude + '#map=18/' + complaint.latitude + '/' + complaint.longitude}" style="color:var(--teal);" th:text="${complaint.latitude + ', ' + complaint.longitude}"></a></dd>
+        </th:block>
+        <dt th:text="#{cn.detail.routing}">Routing Method</dt>
+        <dd>
+          <span class="badge" th:if="${complaint.routingMethod != null and complaint.routingMethod.name() == 'MANUAL_WARD_SELECTION'}" th:text="#{cn.detail.manual}">MANUALLY SELECTED WARD</span>
+          <span class="badge" th:unless="${complaint.routingMethod != null and complaint.routingMethod.name() == 'MANUAL_WARD_SELECTION'}" th:text="#{cn.detail.gpsRouted}">ON-SITE / GPS ROUTED</span>
+        </dd>
+        <dt th:text="#{common.submitted}">Submitted</dt><dd th:text="${#temporals.format(complaint.createdAt,'dd MMM yyyy, hh:mm a')}"></dd>
+      </dl>
+    </div>
+    <div>
+      <div class="box fade" style="margin-top:0; padding:32px;" th:if="${complaint.status.name() != 'RESOLVED' and complaint.status.name() != 'REJECTED'}">
+        <h3 style="font-size:20px; margin-bottom:20px;" th:text="#{cn.detail.update}">Update Resolution State</h3>
+        <form th:action="@{/councillor/complaint/{id}/progress(id=${complaint.id})}" method="post" style="margin-bottom:24px;">
+          <label class="l" for="progressRemarks" th:text="#{cn.detail.progressRemarks}">Progress Remarks</label>
+          <input class="in" id="progressRemarks" name="remarks" maxlength="900" placeholder="Add an update..." th:placeholder="#{cn.detail.addUpdatePh}" style="margin-bottom:12px;">
+          <button type="submit" class="btn btn-sm btn-outline w100"><i class="ph ph-hammer"></i> <th:block th:text="#{cn.detail.markInProgress}">Mark In Progress</th:block></button>
+        </form>
+        <hr style="border:0; border-top:1px solid rgba(255,255,255,0.1); margin:24px 0;">
+        <form th:action="@{/councillor/complaint/{id}/resolve(id=${complaint.id})}" method="post" enctype="multipart/form-data">
+          <label class="l" for="proof" th:text="#{cn.detail.proofImage}">Resolution Image Proof *</label>
+          <input class="in" id="proof" type="file" name="proof" accept="image/jpeg,image/png,image/webp" required style="padding:10px; margin-bottom:16px;">
+          <label class="l" for="resolveRemarks" th:text="#{cn.detail.resolutionRemarks}">Resolution Remarks *</label>
+          <textarea class="in" id="resolveRemarks" name="remarks" rows="3" maxlength="900" placeholder="Describe resolution details..." th:placeholder="#{cn.detail.resolutionPh}" required style="margin-bottom:16px;"></textarea>
+          <button type="submit" class="btn btn-lg btn-teal w100"><i class="ph ph-check-circle"></i> <th:block th:text="#{cn.detail.resolve}">Resolve With Proof</th:block></button>
+        </form>
+      </div>
+      <div class="box fade" style="padding:32px; margin-top:24px;">
+        <h3 style="font-size:20px; margin-bottom:20px;" th:text="#{cn.detail.audit}">Audit Timeline</h3>
+        <div class="timeline">
+          <div class="tl" th:each="t : ${timeline}">
+            <strong style="color:var(--tealh);" th:text="${@i18n.status(t.newStatus)}"></strong>
+            <div class="muted" style="margin-top:4px;" th:text="${@i18n.remark(t.remarks)}"></div>
+            <small style="display:block; margin-top:6px;" th:text="${#temporals.format(t.changedAt,'dd MMM yyyy, hh:mm a')}"></small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

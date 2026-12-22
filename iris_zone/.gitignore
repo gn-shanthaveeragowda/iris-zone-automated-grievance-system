@@ -1,0 +1,11 @@
+/target/
+/uploads/
+/.idea/
+*.iml
+.env
+.env.local
+.env.*.local
+application-local.properties
+*.key
+*.pem
+

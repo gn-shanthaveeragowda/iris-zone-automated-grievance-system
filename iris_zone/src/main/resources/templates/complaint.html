@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" th:lang="${@i18n.language()}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Report issue')}"></head>
+<body>
+<nav th:replace="~{fragments :: publicNav}"></nav>
+<main class="view"><div class="page">
+  <span class="eyebrow fade" th:text="#{complaint.eyebrow}">Citizen report</span>
+  <h1 class="fade" style="animation-delay:.1s" th:text="#{complaint.title}">Show us what needs attention</h1>
+  <p class="muted fade" style="animation-delay:.2s" th:text="#{complaint.lead}">Your camera evidence and exact location are captured for verification and ward routing.</p>
+
+  <div id="clientError" class="alert alert-danger" hidden role="alert"></div>
+  <div class="alert alert-danger" th:if="${#fields.hasErrors('${request.*}')}" role="alert">
+    <strong th:text="#{complaint.fixFollowing}">Please fix the following:</strong>
+    <ul style="margin:8px 0 0 18px"><li th:each="e : ${#fields.errors('${request.*}')}" th:text="${e}"></li></ul>
+  </div>
+
+  <form id="complaintForm" class="box fade" style="animation-delay:.3s" th:action="@{/complaint}" th:object="${request}" method="post" enctype="multipart/form-data">
+    <div class="grid2">
+      <div><label class="l" for="citizenName" th:text="#{complaint.name}">Citizen name *</label><input class="in" id="citizenName" th:field="*{citizenName}" required maxlength="100" autocomplete="name"></div>
+      <div><label class="l" for="citizenPhone" th:text="#{complaint.phone}">Indian mobile number *</label><input class="in" id="citizenPhone" th:field="*{citizenPhone}" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required autocomplete="tel"></div>
+      <div class="full"><label class="l" for="citizenEmail" th:text="#{complaint.email}">Email (optional)</label><input type="email" class="in" id="citizenEmail" th:field="*{citizenEmail}" autocomplete="email"></div>
+      <div class="full"><label class="l" for="originalDescription" th:text="#{complaint.description}">Describe your complaint (optional)</label><textarea class="in" rows="4" id="originalDescription" th:field="*{originalDescription}" maxlength="5000" placeholder="You can add a short description if you want, but it is not required." th:placeholder="#{complaint.descriptionHint}"></textarea></div>
+      <div class="full"><label class="l" th:text="#{complaint.evidence}">Evidence *</label>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="complaintSource" value="CAMERA_CAPTURE" th:checked="${request.complaintSource == null or request.complaintSource.name() == 'CAMERA_CAPTURE'}"><i class="ph ph-camera"></i> <th:block th:text="#{complaint.captureImage}">Capture Image</th:block> </label>
+        
+          <label class="radio"><input type="radio" name="complaintSource" value="FILE_UPLOAD" th:checked="${request.complaintSource != null and request.complaintSource.name() == 'FILE_UPLOAD'}"><i class="ph ph-upload-simple"></i> <th:block th:text="#{complaint.uploadFileImage}">Upload File/Image</th:block></label>
+        </div></div>
+    </div>
+    <div class="grid-7-5">
+      <div id="captureSection" class="fade-section">
+        <label class="l" th:text="#{complaint.camera}">Camera</label>
+        <div class="camera-frame"><video id="camera" autoplay playsinline muted hidden></video><img id="preview" class="preview" hidden alt="Captured evidence" th:alt="#{complaint.capturedEvidence}"><canvas id="canvas" hidden></canvas><span th:text="#{complaint.cameraPreview}">Camera preview</span></div>
+        <div class="row-btns"><button type="button" id="startCamera" class="btn btn-sm btn-outline" th:text="#{complaint.startCamera}">Start camera</button><button type="button" id="capture" class="btn btn-sm btn-teal" th:text="#{complaint.captureEvidence}">Capture evidence</button></div>
+        <select id="cameraSelect" class="in" aria-label="Select camera" th:aria-label="#{complaint.selectCamera}" style="margin-top:10px;" hidden><option value="" th:text="#{complaint.selectCamera}">Select camera</option></select>
+        <div class="ok" id="captureStatus" hidden th:text="#{complaint.imageCaptured}">✓ Image captured</div>
+      </div>
+      <div id="uploadSection" class="fade-section" style="display:none;">
+        <label for="evidence" class="l" th:text="#{complaint.uploadEvidence}">Upload evidence</label>
+        <input id="evidence" class="in" type="file" name="evidence" accept="image/jpeg,image/png,image/webp">
+        <div class="muted" style="margin-top:8px;font-size:13px" th:text="#{complaint.uploadHint}">JPEG, PNG or WebP, up to 10 MB.</div>
+      </div>
+      <div id="locationSection" class="fade-section">
+        <label class="l" th:text="#{complaint.gps}">GPS location *</label>
+        <div class="gps"><p class="muted" th:text="#{complaint.gpsHint}">Your coordinates are saved with the complaint and shown to the assigned councillor.</p>
+          <button type="button" id="location" class="btn btn-sm btn-outline"><i class="ph ph-crosshair"></i> <th:block th:text="#{complaint.captureGps}">Capture GPS location</th:block></button>
+          <div id="gpsStatus" class="muted" style="margin-top:12px;font-size:14px"
+               th:text="${request.latitude != null and request.longitude != null} ? #{complaint.gps.capturedPrefix} + ' (' + ${request.latitude} + ', ' + ${request.longitude} + ')' : #{complaint.gps.waiting}">Waiting for location</div></div>
+        <input type="hidden" name="language" th:value="${@i18n.language()}"><input type="hidden" id="latitude" th:field="*{latitude}"><input type="hidden" id="longitude" th:field="*{longitude}">
+      </div>
+      <div class="full fade-section" id="wardSelectionSection" style="display:none;">
+        <label class="l" for="wardId" th:text="#{complaint.wardSelection}">Ward Selection *</label>
+        <select class="in" id="wardId" th:field="*{wardId}">
+          <option value="" th:text="#{complaint.selectWard}">Select ward</option>
+          <option th:each="w : ${wardOptions}" th:value="${w.id}" th:with="cn=${w.councillorName == 'Unassigned' ? @i18n.msg('common.unassigned','Unassigned') : w.councillorName}" th:text="#{complaint.wardOption(${w.wardNumber},${w.wardName},${cn})}">Ward</option>
+        </select>
+      </div>
+    </div>
+    <hr class="s"><button type="submit" class="btn btn-lg btn-teal w100"><th:block th:text="#{complaint.submit}">Submit report</th:block> <i class="ph ph-arrow-right"></i></button>
+  </form>
+</div></main>
+<footer th:replace="~{fragments :: footer}"></footer>
+<script th:inline="javascript">
+/* Translated UI strings for complaint.js (selected language comes from the server). */
+window.IRIS_I18N = {
+  gpsNotRequired: /*[[#{js.gpsNotRequired}]]*/ '',
+  gpsWaiting: /*[[#{js.gpsWaiting}]]*/ '',
+  chooseImageType: /*[[#{js.chooseImageType}]]*/ '',
+  imageTooLarge: /*[[#{js.imageTooLarge}]]*/ '',
+  cameraUnavailable: /*[[#{js.cameraUnavailable}]]*/ '',
+  noCamera: /*[[#{js.noCamera}]]*/ '',
+  chooseCamera: /*[[#{js.chooseCamera}]]*/ '',
+  cameraN: /*[[#{js.cameraN}]]*/ '',
+  cameraAccessFailed: /*[[#{js.cameraAccessFailed}]]*/ '',
+  cameraStartFailed: /*[[#{js.cameraStartFailed}]]*/ '',
+  startCameraFirst: /*[[#{js.startCameraFirst}]]*/ '',
+  captureFailed: /*[[#{js.captureFailed}]]*/ '',
+  gpsUnsupported: /*[[#{js.gpsUnsupported}]]*/ '',
+  fetching: /*[[#{js.fetching}]]*/ '',
+  gpsCaptured: /*[[#{js.gpsCaptured}]]*/ '',
+  gpsFailedPrefix: /*[[#{js.gpsFailedPrefix}]]*/ '',
+  gpsFailedSuffix: /*[[#{js.gpsFailedSuffix}]]*/ '',
+  permissionDenied: /*[[#{js.permissionDenied}]]*/ '',
+  chooseImageUpload: /*[[#{js.chooseImageUpload}]]*/ '',
+  captureFirst: /*[[#{js.captureFirst}]]*/ '',
+  selectWard: /*[[#{js.selectWard}]]*/ '',
+  gpsRequired: /*[[#{js.gpsRequired}]]*/ '',
+  verifying: /*[[#{js.verifying}]]*/ ''
+};
+</script>
+<script th:src="@{/js/complaint.js}"></script>
+</body>
+</html>

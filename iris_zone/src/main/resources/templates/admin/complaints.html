@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" th:lang="${@i18n.language()}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('All Complaints')}"></head>
+<body>
+<nav th:replace="~{fragments :: adminNav('complaints')}"></nav>
+<main class="view"><div class="page-admin">
+  <div class="admin-header fade">
+    <div><a th:href="@{/admin/dashboard}" class="muted" style="font-size:14px;"><i class="ph ph-arrow-left"></i> <th:block th:text="#{common.backToDashboard}">Back to Dashboard</th:block></a><h1 style="margin-top:4px;" th:text="#{admin.complaintRegistry}">Complaint Registry</h1></div>
+  </div>
+  <form class="box fade filter-grid" style="padding:24px; margin-bottom:24px;" th:action="@{/admin/complaints}" method="get">
+    <div><label class="l" style="font-size:13px;" for="q" th:text="#{common.search}">Search</label><input class="in" id="q" name="q" th:value="${q}" placeholder="Complaint ID or Phone" th:placeholder="#{admin.searchPh}"></div>
+    <div>
+      <label class="l" style="font-size:13px;" for="status" th:text="#{admin.statusFilter}">Status Filter</label>
+      <select class="in" id="status" name="status">
+        <option value="" th:text="#{admin.anyStatus}">Any Status</option>
+        <option th:each="s : ${statuses}" th:value="${s}" th:text="${@i18n.statusOption(s)}" th:selected="${selStatus != null and selStatus == s}"></option>
+      </select>
+    </div>
+    <div>
+      <label class="l" style="font-size:13px;" for="wardId" th:text="#{admin.wardFilter}">Ward Filter</label>
+      <select class="in" id="wardId" name="wardId">
+        <option value="" th:text="#{admin.anyWard}">Any Ward</option>
+        <option th:each="w : ${wards}" th:value="${w.id}" th:text="${w.wardNumber + ' - ' + w.wardName}" th:selected="${selWard != null and selWard == w.id}"></option>
+      </select>
+    </div>
+    <div>
+      <label class="l" style="font-size:13px;" for="councillorId" th:text="#{admin.councillorFilter}">Councillor Filter</label>
+      <select class="in" id="councillorId" name="councillorId">
+        <option value="" th:text="#{admin.anyCouncillor}">Any Councillor</option>
+        <option th:each="c : ${councillors}" th:value="${c.id}" th:text="${c.name}" th:selected="${selCouncillor != null and selCouncillor == c.id}"></option>
+      </select>
+    </div>
+    <button class="btn btn-lg btn-outline w100" type="submit" style="padding:13px 20px;"><i class="ph ph-funnel"></i> <th:block th:text="#{common.filter}">Filter</th:block></button>
+  </form>
+  <div class="box fade" style="padding:32px;">
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th th:text="#{common.id}">ID</th><th th:text="#{admin.citizenPhone}">Citizen Phone</th><th th:text="#{admin.aiValidated}">AI Validated Issue</th><th th:text="#{common.ward}">Ward</th><th th:text="#{common.councillor}">Councillor</th><th th:text="#{common.submitted}">Submitted</th><th th:text="#{common.status}">Status</th></tr></thead>
+        <tbody>
+          <tr class="fade-section" th:each="c : ${page.content}">
+            <td style="font-family:monospace; color:var(--tealh);"><a th:href="@{/track/result(complaintId=${c.complaintId})}" th:text="${c.complaintId}"></a></td>
+            <td class="muted" th:text="${c.citizenPhone}"></td>
+            <td style="font-weight:500;" th:text="${c.aiCategory != null ? @i18n.category(c.aiCategory) : '—'}"></td>
+            <td th:text="${c.ward != null ? c.ward.wardName : @i18n.msg('common.unassigned','Unassigned')}"></td>
+            <td th:text="${c.councillor != null ? c.councillor.name : '—'}"></td>
+            <td class="muted" th:text="${#temporals.format(c.createdAt,'dd MMM yyyy, hh:mm a')}"></td>
+            <td><span class="badge" th:classappend="'badge-' + ${c.status}" th:text="${@i18n.status(c.status)}"></span></td>
+          </tr>
+          <tr th:if="${page.empty}"><td colspan="7" class="empty" th:text="#{admin.noComplaintsFilters}">No complaints match these filters.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pager" th:if="${page.totalPages > 1}">
+      <a class="btn btn-sm btn-outline" th:if="${page.hasPrevious()}" th:href="@{/admin/complaints(page=${page.number - 1},q=${q},status=${selStatus},wardId=${selWard},councillorId=${selCouncillor})}"><i class="ph ph-arrow-left"></i> <th:block th:text="#{common.previous}">Previous</th:block></a>
+      <span class="muted" th:text="#{common.page(${page.number + 1},${page.totalPages})}"></span>
+      <a class="btn btn-sm btn-outline" th:if="${page.hasNext()}" th:href="@{/admin/complaints(page=${page.number + 1},q=${q},status=${selStatus},wardId=${selWard},councillorId=${selCouncillor})}"><th:block th:text="#{common.next}">Next</th:block> <i class="ph ph-arrow-right"></i></a>
+    </div>
+  </div>
+</div></main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

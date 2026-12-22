@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" th:lang="${@i18n.language()}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Councillor Login')}"></head>
+<body>
+<style>
+  body { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; }
+</style>
+<div th:replace="~{fragments :: bg}"></div>
+<div class="lang-float"><div th:replace="~{fragments :: langSwitch}"></div></div>
+<main class="view" style="width:100%; display:grid; place-items:center; padding:20px; z-index:2;">
+  <form class="box fade" style="width:100%; max-width:460px; padding:48px;" th:action="@{/login}" action="/login" method="post">
+    <input type="hidden" name="portal" value="councillor">
+    <div style="text-align:center; margin-bottom:32px;">
+      <div class="dot" style="margin: 0 auto 16px;"></div>
+      <span class="eyebrow" th:text="#{cn.login.eyebrow}">Ward Representative</span>
+      <h1 style="font-size:32px; margin-top:8px;" th:text="#{cn.login.title}">Councillor Sign In</h1>
+    </div>
+    <div class="alert alert-danger" th:if="${param.error}" role="alert" th:text="#{login.error}">Invalid email or password, or the account is disabled.</div>
+    <div class="fade-section" style="margin-bottom: 20px;">
+      <label class="l" for="username" th:text="#{common.emailAddress}">Email address</label>
+      <input class="in" id="username" type="email" name="username" placeholder="councillor@iriszone.gov" th:placeholder="#{cn.login.emailPh}" required autocomplete="username" autofocus>
+    </div>
+    <div class="fade-section" style="margin-bottom: 32px;">
+      <label class="l" for="password" th:text="#{common.password}">Password</label>
+      <input class="in" id="password" type="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+    </div>
+    <button class="btn btn-lg btn-teal w100 fade-section" type="submit"><th:block th:text="#{cn.login.submit}">Sign in</th:block> <i class="ph ph-arrow-right"></i></button>
+    <div style="text-align:center; margin-top:24px;"><a th:href="@{/}" class="muted" style="font-size:14px;"><i class="ph ph-house"></i> <th:block th:text="#{common.backHome}">Back home</th:block></a></div>
+  </form>
+</main>
+<script th:replace="~{fragments :: mesh}"></script>
+</body>
+</html>

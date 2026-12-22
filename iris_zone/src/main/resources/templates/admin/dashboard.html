@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" th:lang="${@i18n.language()}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Admin Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments :: adminNav('dashboard')}"></nav>
+<main class="view"><div class="page-admin">
+  <div class="admin-header fade">
+    <div><span class="eyebrow" th:text="#{admin.dash.eyebrow}">Real-time metrics</span><h1 style="margin-top:4px;" th:text="#{admin.dash.title}">System overview</h1></div>
+    <div class="row-btns">
+      <a class="btn btn-lg btn-outline" th:href="@{/admin/councillors}" th:text="#{nav.councillors}">Councillors</a>
+      <a class="btn btn-lg btn-teal" th:href="@{/admin/councillors/add}" th:text="#{admin.addCouncillor}">Add Councillor</a>
+    </div>
+  </div>
+  <div class="stat-grid fade">
+    <div class="stat-card"><small><i class="ph ph-files"></i> <th:block th:text="#{admin.dash.total}">Total Complaints</th:block></small><div class="fs-2" th:text="${total}">0</div></div>
+    <div class="stat-card"><small><i class="ph ph-users"></i> <th:block th:text="#{nav.councillors}">Councillors</th:block></small><div class="fs-2" th:text="${councillors}">0</div></div>
+    <div class="stat-card"><small><i class="ph ph-map-pin"></i> <th:block th:text="#{admin.dash.activeWards}">Active Wards</th:block></small><div class="fs-2" th:text="${wards}">0</div></div>
+    <div class="stat-card"><small style="color:#FF7A7A;"><i class="ph ph-clock"></i> <th:block th:text="#{admin.dash.pending}">Pending</th:block></small><div class="fs-2" th:text="${pending}">0</div></div>
+    <div class="stat-card"><small style="color:#FFD27A;"><i class="ph ph-hammer"></i> <th:block th:text="#{admin.dash.inProgress}">In progress</th:block></small><div class="fs-2" th:text="${in_progress}">0</div></div>
+    <div class="stat-card"><small style="color:var(--teal);"><i class="ph ph-check-circle"></i> <th:block th:text="#{admin.dash.resolved}">Resolved</th:block></small><div class="fs-2" th:text="${resolved}">0</div></div>
+  </div>
+  <div class="box fade" style="padding:32px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+      <h3 style="font-size:20px; margin:0;" th:text="#{admin.dash.recent}">Recent complaints</h3>
+      <a class="btn btn-sm btn-outline" th:href="@{/admin/complaints}"><th:block th:text="#{common.viewAll}">View all</th:block> <i class="ph ph-arrow-right"></i></a>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th th:text="#{common.id}">ID</th><th th:text="#{admin.dash.aiCategory}">AI Category</th><th th:text="#{admin.dash.wardAssigned}">Ward assigned</th><th th:text="#{common.status}">Status</th></tr></thead>
+        <tbody>
+          <tr class="fade-section" th:each="c : ${recent}">
+            <td style="font-family:monospace; color:var(--tealh);"><a th:href="@{/track/result(complaintId=${c.complaintId})}" th:text="${c.complaintId}"></a></td>
+            <td th:text="${c.aiCategory != null ? @i18n.category(c.aiCategory) : '—'}"></td>
+            <td th:text="${c.ward != null ? c.ward.wardNumber + ' - ' + c.ward.wardName : @i18n.msg('common.unassigned','Unassigned')}"></td>
+            <td><span class="badge" th:classappend="'badge-' + ${c.status}" th:text="${@i18n.status(c.status)}"></span></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(recent)}"><td colspan="4" class="empty" th:text="#{admin.dash.none}">No complaints yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div></main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

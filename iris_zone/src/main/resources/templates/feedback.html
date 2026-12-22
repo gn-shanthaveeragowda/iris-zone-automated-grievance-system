@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" th:lang="${@i18n.language()}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Citizen Feedback')}"></head>
+
+<body>
+<style>
+  .rating-stars { display: flex; gap: 12px; margin-top: 8px; }
+  .rating-stars label { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 32px; cursor: pointer; font-size: 28px; color: rgba(255,255,255,0.25); transition: color 0.2s var(--ease); }
+  .rating-stars { position: relative; }
+  .rating-stars input { position:absolute; opacity:0; width:1px; height:1px; pointer-events:none; }
+  .rating-stars label:hover,
+  .rating-stars label:hover ~ label,
+  .rating-stars input:checked ~ label { color: var(--teal); }
+  .rating-stars { flex-direction: row-reverse; justify-content: flex-end; }
+</style>
+<div th:replace="~{fragments :: bg}"></div>
+<nav th:replace="~{fragments :: publicNav}"></nav>
+
+<main class="view"><div class="page narrow">
+  <span class="eyebrow fade" th:text="#{feedback.eyebrow}">Direct Admin Feedback</span>
+  <h1 class="fade" style="animation-delay:.1s" th:text="#{feedback.title}">Help Us Improve Local Governance</h1>
+  <p class="muted fade" style="animation-delay:.2s" th:text="#{feedback.lead}">Your feedback is routed directly to municipal administrators to help improve response times and resolution quality.</p>
+
+  <form id="feedbackForm" class="box fade" style="animation-delay:.3s" th:unless="${submitted}" th:action="@{/feedback}" th:object="${request}" method="post">
+    <div class="alert alert-danger" th:if="${#fields.hasAnyErrors()}" role="alert">
+      <strong th:text="#{complaint.fixFollowing}">Please fix the following:</strong>
+      <ul style="margin:8px 0 0 18px"><li th:each="e : ${#fields.errors('*')}" th:text="${e}"></li></ul>
+    </div>
+    <div class="grid2">
+      <div>
+        <label class="l" for="citizenName" th:text="#{feedback.name}">Your Name (optional)</label>
+        <input class="in" id="citizenName" th:field="*{citizenName}" maxlength="100" placeholder="Alex Johnson" th:placeholder="#{feedback.namePh}">
+      </div>
+      <div>
+        <label class="l" for="contactInfo" th:text="#{feedback.contact}">Contact Email or Phone (optional)</label>
+        <input class="in" id="contactInfo" th:field="*{contactInfo}" maxlength="150" placeholder="alex@example.com / 9876543210" th:placeholder="#{feedback.contactPh}">
+      </div>
+      <div class="full">
+        <label class="l" for="category" th:text="#{feedback.categoryLabel}">Feedback Category *</label>
+        <select class="in" id="category" th:field="*{category}" required>
+          <option value="" th:text="#{feedback.selectTopic}">Select feedback topic...</option>
+          <option value="PORTAL_SUGGESTION" th:text="#{feedback.catPortal}">Website / Portal Suggestion</option>
+          <option value="RESOLUTION_QUALITY" th:text="#{feedback.catResolution}">Quality of Complaint Resolution</option>
+          <option value="COUNCILLOR_PERFORMANCE" th:text="#{feedback.catCouncillor}">Ward Councillor Response</option>
+          <option value="OTHER" th:text="#{feedback.catOther}">General Feedback</option>
+        </select>
+      </div>
+      <div class="full">
+        <label class="l" for="complaintId" th:text="#{feedback.relatedId}">Related Complaint ID (optional)</label>
+        <input class="in" id="complaintId" th:field="*{complaintId}" maxlength="40" placeholder="e.g. IRIS-20260927-A89B0C" th:placeholder="#{feedback.idPh}">
+      </div>
+      <div class="full">
+        <label class="l" th:text="#{feedback.rating}">Portal &amp; Resolution Satisfaction *</label>
+        <div class="rating-stars">
+          <th:block th:each="n : ${#numbers.sequence(5,1,-1)}">
+            <input type="radio" th:field="*{rating}" th:id="'star' + ${n}" th:value="${n}" required><label th:for="'star' + ${n}" th:title="#{feedback.stars(${n})}">&#9733;</label>
+          </th:block>
+        </div>
+      </div>
+      <div class="full">
+        <label class="l" for="comments" th:text="#{feedback.comments}">Your Comments / Suggestions for Admin *</label>
+        <textarea class="in" rows="5" id="comments" th:field="*{comments}" maxlength="3000" placeholder="Please share details on your experience or suggestions for city administration..." th:placeholder="#{feedback.commentsPh}" required></textarea>
+      </div>
+    </div>
+    <hr class="s">
+    <button type="submit" id="submitBtn" class="btn btn-lg btn-teal w100"><th:block th:text="#{feedback.send}">Send Feedback to Admin</th:block> <i class="ph ph-paper-plane-right"></i></button>
+  </form>
+
+  <div id="successCard" class="box fade" th:if="${submitted}" style="text-align:center;">
+    <div class="check">✓</div>
+    <h2 style="font-size:28px; margin-bottom:12px;" th:text="#{feedback.received}">Feedback Received</h2>
+    <p class="muted" style="margin-bottom:24px;" th:text="#{feedback.thanks}">Thank you for reaching out. Your feedback has been transmitted directly to the central municipal administration desk.</p>
+    <div class="row-btns" style="justify-content:center;">
+      <a class="btn btn-lg btn-teal" th:href="@{/}"><i class="ph ph-house"></i> <th:block th:text="#{common.backToHome}">Back to Home</th:block></a>
+    </div>
+  </div>
+</div></main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+<script th:replace="~{fragments :: mesh}"></script>
+</body>
+</html>

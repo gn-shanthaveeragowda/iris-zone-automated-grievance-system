@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" th:lang="${@i18n.language()}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Import CSV')}"></head>
+<body>
+<nav th:replace="~{fragments :: adminNav('councillors')}"></nav>
+<main class="view"><div class="page narrow">
+  <div class="fade">
+    <a th:href="@{/admin/councillors}" class="muted" style="font-size:14px;"><i class="ph ph-arrow-left"></i> <th:block th:text="#{common.cancelGoBack}">Cancel and go back</th:block></a>
+    <h1 style="margin-top:4px;" th:text="#{admin.imp.title}">Batch Import Councillors</h1>
+    <p class="muted" th:text="#{admin.imp.lead}">Upload a CSV file to bulk-create councillor profiles.</p>
+  </div>
+  <div class="box fade">
+    <div class="alert alert-success" th:if="${result != null}" role="status">
+      <strong th:text="#{import.councillors.result(${result.successful},${result.failed})}"></strong>
+      <ul th:if="${!#lists.isEmpty(result.errors)}" style="margin:8px 0 0 18px"><li th:each="e : ${result.errors}" th:text="${e}"></li></ul>
+    </div>
+    <div style="padding:16px; border-radius:12px; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.1); margin-bottom:24px;">
+      <span class="l" style="font-size:13px; text-transform:uppercase; color:var(--teal);" th:text="#{admin.imp.headers}">Required CSV Headers</span>
+      <code style="font-family:monospace; color:#A9C1FF;">name, email, phone, wardNumber, password</code>
+    </div>
+    <form th:action="@{/admin/councillors/import}" method="post" enctype="multipart/form-data">
+      <label class="l" for="file" th:text="#{admin.imp.select}">Select CSV File *</label>
+      <input class="in" id="file" type="file" name="file" accept=".csv,text/csv" required style="padding:12px;">
+      <div class="row-btns" style="justify-content:flex-end; margin-top:24px;">
+        <button class="btn btn-lg btn-teal" type="submit"><th:block th:text="#{admin.imp.start}">Start Import</th:block> <i class="ph ph-upload-simple"></i></button>
+      </div>
+    </form>
+  </div>
+</div></main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
