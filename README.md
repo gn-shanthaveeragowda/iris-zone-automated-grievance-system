@@ -250,35 +250,30 @@ flowchart TD
 The following is a logical overview. Refer to the actual repository for the exact package and directory names.
 
 ```text
-IRIS-ZONE/
-│
+iris_zone/
+├── .github/
+├── .vscode/
+├── logs/
 ├── src/
 │   ├── main/
 │   │   ├── java/
-│   │   │   └── .../
-│   │   │       ├── controller/
-│   │   │       ├── service/
-│   │   │       ├── repository/
-│   │   │       ├── entity/
-│   │   │       ├── config/
-│   │   │       └── ...
-│   │   │
+│   │   │   └── com/iriszone/          # controller, service, repository, entity, config
 │   │   └── resources/
+│   │       ├── static/               # css, js, images
 │   │       ├── templates/
-│   │       ├── static/
-│   │       │   ├── css/
-│   │       │   ├── js/
-│   │       │   └── images/
-│   │       └── application.properties
-│   │
+│   │       ├── application*.properties
+│   │       ├── messages.properties
+│   │       └── messages_kn.properties
 │   └── test/
-│
-├── screenshots/
-│
+├── target/
+├── uploads/
+│   ├── complaints/
+│   ├── resolutions/
+│   ├── Snapshots/
+│   └── .gitkeep
+├── .gitignore
 ├── pom.xml
-│
 └── README.md
-```
 
 ---
 
